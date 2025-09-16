@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>RozgarHub — Final (Approved-only Tasks)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+  :root{
+    --bg:#050617; --panel:#0b1420; --muted:#9aa3b2; --accent:#06b6d4; --success:#22c55e; --danger:#ef4444;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial;color:#e6eef8;background:linear-gradient(180deg,#03040a 0%, #061028 100%);-webkit-font-smoothing:antialiased}
+  header{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:linear-gradient(90deg,#07122b,#09223a);box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+  header h1{font-size:18px;margin:0;font-weight:700;color:#fff}
+  header .info{color:var(--muted);font-size:13px}
+  header .owner-top { display:flex; gap:8px; align-items:center; }
+  header .owner-top button { background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted); padding:8px 10px; border-radius:8px; cursor:pointer; }
+  .wrapper{max-width:1100px;margin:20px auto;padding:0 18px}
+  .card{background:linear-gradient(180deg,var(--panel),#071726);border-radius:12px;padding:14px;box-shadow:0 10px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.02)}
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+  .muted{color:var(--muted);font-size:13px}
+  .label{font-size:13px;color:#cfe8f2;font-weight:600;margin-bottom:6px;display:block}
+  input[type=text], input[type=password], input[type=email], input[type=number], select, textarea {
+    width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:#08101a;color:#e6eef8;font-size:14px;
+  }
+  button.primary{background:linear-gradient(90deg,#04a8b8,#06b6d4);color:#012026;padding:10px 12px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+  button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:8px;border-radius:8px}
+  nav.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  nav.tabs button{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.02);padding:8px 12px;border-radius:8px;cursor:pointer}
+  nav.tabs button.active{background:linear-gradient(90deg,#043f4a,#06b6d4);color:#021617;border:0}
+  .small{font-size:13px;color:var(--muted)}
+  .preview-img{max-width:180px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+  .note{background:#071726;border-left:4px solid rgba(6,182,212,0.12);padding:10px;border-radius:8px;color:var(--muted);margin-top:10px}
+  .tx-table{width:100%;border-collapse:collapse;margin-top:10px}
+  .tx-table th,.tx-table td{padding:8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.02);font-size:13px;color:var(--muted)}
+  footer{max-width:1100px;margin:20px auto 50px;text-align:center;color:var(--muted);font-size:13px}
+  @media(max-width:980px){.grid{grid-template-columns:1fr}.right-col .card{position:relative}}
+  .btn-small{padding:6px 8px;border-radius:6px;border:0;background:rgba(255,255,255,0.04);color:var(--muted);cursor:pointer}
+  .danger{color:var(--danger)}
+</style>
+</head>
+<body>
+<header>
+  <h1>RozgarHub</h1>
+  <div class="owner-top">
+    <div class="info">WhatsApp: +92 332 5254933</div>
+    <button id="ownerTopBtn">Owner Panel</button>
+  </div>
+</header>
+
+<div class="wrapper">
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <h2 style="margin:0;color:#cfe8f2">Welcome to RozgarHub</h2>
+        <div class="small" style="margin-top:6px">Register / Login → Deposit proof → Owner approves → Do tasks → Request withdraw.</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button id="showRegister" class="ghost">Register</button>
+        <button id="showLogin" class="ghost">Login</button>
+      </div>
+    </div>
+
+    <div id="auth" style="margin-top:14px">
+      <div id="registerBox" style="display:none">
+        <label class="label">Full name</label>
+        <input id="reg_name" type="text" placeholder="Your full name">
+        <label class="label">Email</label>
+        <input id="reg_email" type="email" placeholder="you@gmail.com">
+        <label class="label">Password</label>
+        <input id="reg_pass" type="password" placeholder="Choose a password">
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button id="btnRegister" class="primary">Create Account & Login</button>
+          <button id="cancelRegister" class="ghost">Cancel</button>
+        </div>
+        <p id="regMsg" class="small" style="margin-top:8px"></p>
+      </div>
+
+      <div id="loginBox" style="display:none">
+        <label class="label">Email</label>
+        <input id="log_email" type="email" placeholder="you@gmail.com">
+        <label class="label">Password</label>
+        <input id="log_pass" type="password" placeholder="Your password">
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button id="btnLogin" class="primary">Login</button>
+          <button id="cancelLogin" class="ghost">Cancel</button>
+        </div>
+        <p id="logMsg" class="small" style="margin-top:8px"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <nav class="tabs" id="tabs">
+          <button data-tab="deposit" class="active">Deposit</button>
+          <button data-tab="tasks">Tasks</button>
+          <button data-tab="withdraw">Withdraw</button>
+          <button data-tab="dashboard">Dashboard</button>
+          <button data-tab="requests">My Requests</button>
+        </nav>
+
+        <div id="panels">
+          <!-- Deposit -->
+          <div data-panel="deposit" style="display:block">
+            <h3 style="margin:0 0 6px 0;color:#cfe8f2">Deposit — Easypaisa</h3>
+            <div class="muted" style="margin-top:6px">Number: <strong>03325254933</strong> • Name: <strong>Ume Kulsoom</strong></div>
+            <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+              <div style="flex:1">
+                <label class="label">Amount (₹) — min ₹3000</label>
+                <input id="dep_amount" type="number" min="3000" placeholder="3000">
+                <label class="label">Account Name (as in payment)</label>
+                <input id="dep_acname" type="text" placeholder="Ume Kulsoom">
+                <label class="label">Transaction ID</label>
+                <input id="dep_tx" type="text" placeholder="TX ID">
+                <label class="label">Upload Screenshot</label>
+                <input id="dep_file" type="file" accept="image/*">
+                <div id="dep_preview" style="margin-top:8px;display:none"><img id="dep_preview_img" class="preview-img" src=""></div>
+                <label class="label">Note (optional)</label>
+                <input id="dep_note" type="text" placeholder="Optional note">
+                <div style="display:flex;gap:8px;margin-top:10px">
+                  <button id="submitDeposit" class="primary">Submit Deposit</button>
+                  <button id="openWhats" class="ghost">Open WhatsApp</button>
+                </div>
+                <p id="depMsg" class="small" style="margin-top:8px"></p>
+              </div>
+
+              <div style="width:320px">
+                <div class="card" style="padding:12px">
+                  <h4 style="margin:0 0 8px 0;color:#cfe8f2">Important</h4>
+                  <div class="muted">Only Easypaisa accepted. Submit TXID & screenshot. Owner will verify & approve to credit wallet and unlock tasks.</div>
+                  <div class="note">After submitting deposit request, send screenshot + TXID on WhatsApp for faster verification.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tasks -->
+          <div data-panel="tasks" style="display:none">
+            <h3 style="margin:0 0 6px 0;color:#cfe8f2">Tasks</h3>
+            <div id="taskNotice" class="small muted" style="margin-bottom:8px"></div>
+            <div id="tasksArea" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px"></div>
+            <div class="note small" style="margin-top:10px">Task link is set by owner and is active for 24 hours. You must have an approved deposit to access tasks.</div>
+            <div style="margin-top:10px">
+              <button id="completeTaskBtn" class="primary">Complete Task</button>
+            </div>
+          </div>
+
+          <!-- Withdraw -->
+          <div data-panel="withdraw" style="display:none">
+            <h3 style="margin:0 0 6px 0;color:#cfe8f2">Withdraw</h3>
+            <div class="small" style="margin-bottom:8px">Minimum withdrawal is ₹6000. Owner will process external payment after approval.</div>
+            <div>
+              <label class="label">Platform</label>
+              <select id="wd_platform"><option value="">Select Platform</option><option>Easypaisa</option><option>JazzCash</option><option>Bank</option></select>
+              <label class="label">Amount (₹)</label>
+              <input id="wd_amount" type="number" min="6000" placeholder="6000">
+              <label class="label">Account Holder Name</label>
+              <input id="wd_name" type="text" placeholder="Account holder name">
+              <label class="label">Account Number</label>
+              <input id="wd_acc" type="text" placeholder="Account / IBAN / Easypaisa no">
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button id="submitWithdraw" class="primary">Submit Withdraw</button>
+              </div>
+              <p id="wdMsg" class="small" style="margin-top:8px"></p>
+            </div>
+          </div>
+
+          <!-- Dashboard -->
+          <div data-panel="dashboard" style="display:none">
+            <h3 style="margin:0 0 6px 0;color:#cfe8f2">Dashboard</h3>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <div style="flex:1">
+                <div style="font-size:22px;font-weight:700;color:#d9f6f9">₹ <span id="walletBalance">0.00</span></div>
+                <div class="small">Balance = approved deposits + task rewards - approved withdraws</div>
+              </div>
+              <div style="text-align:right">
+                <button id="toDeposit" class="ghost">Make Deposit</button>
+              </div>
+            </div>
+
+            <h4 style="margin-top:14px;color:#cfe8f2">Recent Transactions</h4>
+            <table class="tx-table" id="txTable"><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Description</th></tr></thead><tbody></tbody></table>
+          </div>
+
+          <!-- Requests -->
+          <div data-panel="requests" style="display:none">
+            <h3 style="margin:0 0 6px 0;color:#cfe8f2">My Requests</h3>
+            <h4 class="small">Deposit Requests</h4>
+            <div id="myDepRequests" class="small"></div>
+            <h4 class="small" style="margin-top:8px">Withdraw Requests</h4>
+            <div id="myWdRequests" class="small"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="card">
+        <h4 style="margin:0 0 6px 0;color:#cfe8f2">Quick Help</h4>
+        <div class="small">Send proof on WhatsApp: <strong>+92 332 5254933</strong></div>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="card">
+        <h4 style="margin:0 0 6px 0;color:#cfe8f2">Your Profile</h4>
+        <div id="userInfo" class="small">Not logged in</div>
+        <div style="margin-top:10px">
+          <button id="btnLogout" class="ghost" style="display:none">Logout</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h4 style="margin:0 0 6px 0;color:#cfe8f2">Actions</h4>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button id="seedTasks" class="ghost">Seed Sample Task</button>
+          <button id="clearData" class="ghost danger">Clear Local Data</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h4 style="margin:0 0 6px 0;color:#cfe8f2">Owner</h4>
+        <div class="small">Use top "Owner Panel" button to login (owner password required).</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 RozgarHub — Demo frontend only. For production use server + DB + secure auth + payment integration.</footer>
+</div>
+
+<!-- Owner Modal -->
+<div id="ownerModal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.6);align-items:center;justify-content:center;z-index:60">
+  <div style="background:linear-gradient(180deg,#071826,#0b2430);padding:16px;border-radius:10px;max-width:900px;width:94%;color:#dff7fb">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="margin:0">Owner Panel</h3>
+      <div style="display:flex;gap:8px"><button id="closeOwner" class="ghost">Close</button></div>
+    </div>
+
+    <div id="ownerLoginArea" style="margin-top:12px">
+      <div class="small muted">Enter owner password to manage site</div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <input id="ownerPass" type="password" placeholder="Owner password">
+        <button id="ownerLoginBtn" class="primary">Enter</button>
+      </div>
+      <p id="ownerMsg" class="small" style="margin-top:8px;color:#ffb3b3"></p>
+    </div>
+
+    <div id="ownerPanel" style="display:none;margin-top:12px">
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div style="flex:1">
+          <h4 style="margin:0 0 8px 0">Set Task Link (valid 24h)</h4>
+          <input id="ownerTaskLink" placeholder="https://example.com/your-task-link">
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button id="setTaskLinkBtn" class="primary">Set Link (24h)</button>
+            <button id="removeTaskLinkBtn" class="ghost">Remove Link</button>
+          </div>
+          <p id="ownerActionMsg" class="small" style="margin-top:8px;color:#bfffe6"></p>
+        </div>
+
+        <div style="width:360px">
+          <h4 style="margin:0 0 8px 0">Pending Deposits</h4>
+          <div id="ownerDeposits" class="small" style="max-height:220px;overflow:auto"></div>
+
+          <h4 style="margin-top:12px;margin-bottom:8px">Pending Withdraws</h4>
+          <div id="ownerWithdraws" class="small" style="max-height:220px;overflow:auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* RozgarHub - tasks locked until owner approves deposit.
+   Single-file demo using localStorage.
+*/
+
+const LS = {
+  users:'rz_users_final',
+  session:'rz_session_final',
+  txs:'rz_txs_final',
+  deposits:'rz_deposits_final',
+  withdraws:'rz_withdraws_final',
+  tasks:'rz_tasks_final',
+  taskLink:'rz_tasklink_final'
+};
+
+function load(key){ try{ return JSON.parse(localStorage.getItem(key) || '[]'); } catch(e){ return []; } }
+function save(key,val){ localStorage.setItem(key, JSON.stringify(val)); }
+function now(){ return new Date().toLocaleString(); }
+function uid(){ return 'id'+Math.random().toString(36).slice(2,9); }
+function fmt(n){ return parseFloat(n||0).toFixed(2); }
+function getSession(){ return JSON.parse(localStorage.getItem(LS.session) || 'null'); }
+function setSession(obj){ localStorage.setItem(LS.session, JSON.stringify(obj)); }
+function clearSession(){ localStorage.removeItem(LS.session); }
+function escapeHtml(s){ return (s||'').toString().replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* init storage if missing */
+if(!localStorage.getItem(LS.users)) localStorage.setItem(LS.users,'[]');
+if(!localStorage.getItem(LS.txs)) localStorage.setItem(LS.txs,'[]');
+if(!localStorage.getItem(LS.deposits)) localStorage.setItem(LS.deposits,'[]');
+if(!localStorage.getItem(LS.withdraws)) localStorage.setItem(LS.withdraws,'[]');
+if(!localStorage.getItem(LS.tasks)) localStorage.setItem(LS.tasks,'[]');
+
+/* UI refs */
+const showRegister = document.getElementById('showRegister'), showLogin = document.getElementById('showLogin');
+const registerBox = document.getElementById('registerBox'), loginBox = document.getElementById('loginBox');
+const btnRegister = document.getElementById('btnRegister'), btnLogin = document.getElementById('btnLogin');
+const cancelRegister = document.getElementById('cancelRegister'), cancelLogin = document.getElementById('cancelLogin');
+const regMsg = document.getElementById('regMsg'), logMsg = document.getElementById('logMsg');
+const userInfo = document.getElementById('userInfo'), btnLogout = document.getElementById('btnLogout');
+const walletBalance = document.getElementById('walletBalance'), txTableBody = document.querySelector('#txTable tbody');
+
+const tabs = document.querySelectorAll('nav.tabs button'), panels = document.querySelectorAll('[data-panel]');
+
+const dep_amount = document.getElementById('dep_amount'), dep_acname = document.getElementById('dep_acname'), dep_tx = document.getElementById('dep_tx');
+const dep_file = document.getElementById('dep_file'), dep_preview = document.getElementById('dep_preview'), dep_preview_img = document.getElementById('dep_preview_img');
+const dep_note = document.getElementById('dep_note'), depMsg = document.getElementById('depMsg'), submitDeposit = document.getElementById('submitDeposit'), openWhats = document.getElementById('openWhats');
+
+const tasksArea = document.getElementById('tasksArea'), taskNotice = document.getElementById('taskNotice');
+const completeTaskBtn = document.getElementById('completeTaskBtn');
+
+const wd_platform = document.getElementById('wd_platform'), wd_amount = document.getElementById('wd_amount'), wd_name = document.getElementById('wd_name'), wd_acc = document.getElementById('wd_acc'), wdMsg = document.getElementById('wdMsg'), submitWithdraw = document.getElementById('submitWithdraw');
+
+const myDepRequests = document.getElementById('myDepRequests'), myWdRequests = document.getElementById('myWdRequests');
+
+const ownerTopBtn = document.getElementById('ownerTopBtn'), ownerModal = document.getElementById('ownerModal'), ownerLoginBtn = document.getElementById('ownerLoginBtn'), ownerPass = document.getElementById('ownerPass');
+const ownerLoginArea = document.getElementById('ownerLoginArea'), ownerPanel = document.getElementById('ownerPanel'), ownerDeposits = document.getElementById('ownerDeposits'), ownerWithdraws = document.getElementById('ownerWithdraws');
+const closeOwner = document.getElementById('closeOwner'), ownerMsg = document.getElementById('ownerMsg'), ownerTaskLink = document.getElementById('ownerTaskLink'), setTaskLinkBtn = document.getElementById('setTaskLinkBtn'), ownerActionMsg = document.getElementById('ownerActionMsg');
+const removeTaskLinkBtn = document.getElementById('removeTaskLinkBtn');
+
+const seedTasksBtn = document.getElementById('seedTasks'), clearData = document.getElementById('clearData');
+const toDeposit = document.getElementById('toDeposit');
+
+/* Auth toggles */
+showRegister.onclick = ()=>{ registerBox.style.display='block'; loginBox.style.display='none'; regMsg.textContent=''; }
+showLogin.onclick = ()=>{ loginBox.style.display='block'; registerBox.style.display='none'; logMsg.textContent=''; }
+cancelRegister.onclick = ()=>{ registerBox.style.display='none'; }
+cancelLogin.onclick = ()=>{ loginBox.style.display='none'; }
+
+/* Register */
+btnRegister.onclick = ()=>{
+  const name = document.getElementById('reg_name').value.trim();
+  const email = document.getElementById('reg_email').value.trim().toLowerCase();
+  const pass = document.getElementById('reg_pass').value;
+  if(!name||!email||!pass){ regMsg.textContent='All fields required.'; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ regMsg.textContent='Enter valid email.'; return; }
+  const users = load(LS.users);
+  if(users.find(u=>u.email===email)){ regMsg.textContent='Email already registered.'; return; }
+  // new users are NOT approved until owner approves a deposit
+  const user = { id: uid(), name, email, pass, wallet:0, approved:false, created: now() };
+  users.push(user); save(LS.users, users);
+  setSession({ userId: user.id });
+  regMsg.style.color='lightgreen'; regMsg.textContent='Account created & logged in.';
+  document.getElementById('reg_name').value=''; document.getElementById('reg_email').value=''; document.getElementById('reg_pass').value='';
+  setTimeout(()=>{ activateTab('deposit'); updateUI(); registerBox.style.display='none'; }, 400);
+};
+
+/* Login */
+btnLogin.onclick = ()=>{
+  const email = document.getElementById('log_email').value.trim().toLowerCase();
+  const pass = document.getElementById('log_pass').value;
+  if(!email||!pass){ logMsg.textContent='All fields required.'; return; }
+  const users = load(LS.users);
+  const u = users.find(x=>x.email===email && x.pass===pass);
+  if(!u){ logMsg.textContent='Invalid credentials.'; return; }
+  setSession({ userId: u.id });
+  logMsg.style.color='lightgreen'; logMsg.textContent='Logged in.';
+  document.getElementById('log_email').value=''; document.getElementById('log_pass').value='';
+  setTimeout(()=>{ activateTab('deposit'); updateUI(); loginBox.style.display='none'; }, 300);
+};
+
+/* Logout */
+btnLogout.onclick = ()=>{ clearSession(); updateUI(); activateTab('deposit'); };
+
+/* Tabs */
+tabs.forEach(b=>{
+  b.addEventListener('click', ()=> {
+    tabs.forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const tab = b.dataset.tab;
+    panels.forEach(p=> p.style.display = (p.dataset.panel===tab ? 'block' : 'none'));
+  });
+});
+function activateTab(name){ const btn = document.querySelector('nav.tabs button[data-tab="'+name+'"]'); if(btn) btn.click(); }
+
+/* Deposit image preview */
+dep_file.addEventListener('change', function(){
+  const f = this.files[0];
+  if(!f){ dep_preview.style.display='none'; dep_preview_img.src=''; return; }
+  if(!f.type.startsWith('image/')){ alert('Please upload image file.'); this.value=''; return; }
+  const url = URL.createObjectURL(f);
+  dep_preview_img.src = url; dep_preview.style.display = 'block';
+});
+
+/* Submit deposit -> pending */
+submitDeposit.addEventListener('click', ()=>{
+  const s = getSession(); if(!s){ depMsg.textContent='Please login first.'; return; }
+  const uid = s.userId;
+  const amount = parseFloat(dep_amount.value || 0);
+  const txid = dep_tx.value.trim();
+  const acname = dep_acname.value.trim();
+  const file = dep_file.files[0];
+  if(!amount || amount < 3000){ depMsg.textContent='Minimum first deposit ₹3000.'; return; }
+  if(!acname){ depMsg.textContent='Account name required.'; return; }
+  if(!txid){ depMsg.textContent='Transaction ID required.'; return; }
+  if(!file){ depMsg.textContent='Please upload screenshot.'; return; }
+  depMsg.textContent='';
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const deposits = load(LS.deposits);
+    deposits.unshift({ id: uid(), userId: uid, amount, accountName: acname, txid, note: dep_note.value.trim(), img: e.target.result, date: now(), status:'pending' });
+    save(LS.deposits, deposits);
+    dep_amount.value=''; dep_acname.value=''; dep_tx.value=''; dep_note.value=''; dep_file.value=''; dep_preview.style.display='none';
+    alert('Deposit request submitted. Send proof on WhatsApp now.');
+    activateTab('requests'); renderMyRequests();
+  };
+  reader.readAsDataURL(file);
+});
+
+/* WhatsApp open */
+openWhats.addEventListener('click', ()=>{
+  const amount = dep_amount.value || '(amount)'; const tx = dep_tx.value || '(TXID)'; const name = dep_acname.value || '(name)';
+  const msg = encodeURIComponent(`Assalamualaikum, I paid ₹${amount}. TXID: ${tx}. Name: ${name}. Please verify. - RozgarHub`);
+  window.open('https://wa.me/923325254933?text='+msg,'_blank');
+});
+
+/* Render tasks area — locked unless user.approved === true */
+function renderTasks(){
+  const linkObj = JSON.parse(localStorage.getItem(LS.taskLink) || 'null');
+  const s = getSession();
+  const active = linkObj && Date.now() < linkObj.expiry;
+  taskNotice.textContent = active ? `Task link active` : 'No active task link';
+  const tasks = load(LS.tasks);
+
+  const sUser = s ? (load(LS.users).find(u=>u.id===s.userId) || null) : null;
+  const allowed = sUser && sUser.approved === true;
+
+  if(!allowed){
+    tasksArea.innerHTML = `<div style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.02)" class="small">Task access locked. Please deposit and wait for owner approval.</div>`;
+    return;
+  }
+
+  if(!tasks.length){
+    tasksArea.innerHTML = '<div class="small">No tasks available.</div>';
+    return;
+  }
+
+  tasksArea.innerHTML = tasks.map(t=>{
+    return `<div style="border:1px solid rgba(255,255,255,0.02);padding:10px;border-radius:8px">
+      <h4 style="margin:0;color:#cfe8f2">${escapeHtml(t.title)}</h4>
+      ${t.link && active ? `<p class="small"><a href="${escapeHtml(t.link)}" target="_blank" style="color:var(--accent)">${escapeHtml(t.link)}</a></p>` : '<p class="small danger">No active link</p>'}
+    </div>`;
+  }).join('');
+}
+
+/* Complete task logic — only approved users can complete (checked above) */
+completeTaskBtn.addEventListener('click', ()=>{
+  const s = getSession(); if(!s){ alert('Login first'); return; }
+  const users = load(LS.users); const u = users.find(x=>x.id===s.userId);
+  if(!u || !u.approved){ return alert('Your account is not approved for tasks. Please deposit and wait for owner approval.'); }
+  const linkObj = JSON.parse(localStorage.getItem(LS.taskLink) || 'null');
+  if(!linkObj || Date.now() > linkObj.expiry){ return alert('No active task link.'); }
+  const txs = load(LS.txs);
+  const userCompletions = txs.filter(x=>x.userId===s.userId && x.type==='task_complete').length;
+  const uidx = users.findIndex(x=>x.id===s.userId);
+  if(uidx<0) return;
+  const reward = userCompletions === 0 ? 1000 : 0.5;
+  users[uidx].wallet = parseFloat((users[uidx].wallet||0)) + reward;
+  save(LS.users, users);
+  addTx(s.userId, reward, 'credit', `Task reward ₹${fmt(reward)}`);
+  addTx(s.userId, 0, 'task_complete', 'Completed task');
+  updateUI();
+  alert(`Task completed — ₹${fmt(reward)} added to wallet.`);
+});
+
+/* Withdraw submit */
+submitWithdraw.addEventListener('click', ()=>{
+  const s = getSession(); if(!s){ wdMsg.textContent='Login first.'; return; }
+  const uid = s.userId;
+  const amount = parseFloat(wd_amount.value || 0);
+  const platform = document.getElementById('wd_platform').value;
+  const name = wd_name.value.trim(), acc = wd_acc.value.trim();
+  if(!amount || amount < 6000){ wdMsg.textContent='Minimum withdrawal ₹6000.'; return; }
+  const users = load(LS.users); const uidx = users.findIndex(x=>x.id===uid);
+  if(uidx<0){ wdMsg.textContent='User not found.'; return; }
+  if(users[uidx].wallet < amount){ wdMsg.textContent='Insufficient balance.'; return; }
+  if(!platform || !name || !acc){ wdMsg.textContent='All fields required.'; return; }
+  wdMsg.textContent='';
+  const withdraws = load(LS.withdraws);
+  withdraws.unshift({ id: uid(), userId: uid, amount, platform, account_holder: name, account_number: acc, date: now(), status:'pending' });
+  save(LS.withdraws, withdraws);
+  alert('Withdraw request submitted. Owner will process it.');
+  wd_amount.value=''; wd_name.value=''; wd_acc.value='';
+  activateTab('requests'); renderMyRequests();
+});
+
+/* My requests render */
+function renderMyRequests(){
+  const s = getSession(); if(!s){ myDepRequests.innerHTML = '<div class="small">Login to see requests.</div>'; myWdRequests.innerHTML = '<div class="small">Login to see requests.</div>'; return; }
+  const deps = load(LS.deposits).filter(d=>d.userId===s.userId);
+  const wds = load(LS.withdraws).filter(w=>w.userId===s.userId);
+  myDepRequests.innerHTML = deps.length ? deps.map(d=>`<div style="border:1px solid rgba(255,255,255,0.02);padding:8px;border-radius:6px;margin-bottom:6px">
+    <div><strong>₹ ${fmt(d.amount)}</strong> — ${d.date} — <strong>${d.status}</strong></div>
+    <div class="small">Acc: ${escapeHtml(d.accountName)} | TX: ${escapeHtml(d.txid)}</div>
+    <div style="margin-top:6px">${d.img? '<img src="'+d.img+'" class="preview-img">':''}</div>
+  </div>`).join('') : '<div class="small">No deposit requests.</div>';
+  myWdRequests.innerHTML = wds.length ? wds.map(w=>`<div style="border:1px solid rgba(255,255,255,0.02);padding:8px;border-radius:6px;margin-bottom:6px">
+    <div><strong>₹ ${fmt(w.amount)}</strong> — ${w.date} — <strong>${w.status}</strong></div>
+    <div class="small">Platform: ${escapeHtml(w.platform)} | Acc: ${escapeHtml(w.account_holder)} | ${escapeHtml(w.account_number)}</div>
+  </div>`).join('') : '<div class="small">No withdraw requests.</div>';
+}
+
+/* Transactions */
+function addTx(userId, amount, type, desc){
+  const txs = load(LS.txs);
+  txs.unshift({ id: uid(), userId, amount: parseFloat(amount), type, desc, date: now() });
+  save(LS.txs, txs);
+  renderTxs(userId);
+}
+function renderTxs(userId){
+  const txs = load(LS.txs).filter(t=>t.userId===userId).slice(0,50);
+  if(!txs.length){ txTableBody.innerHTML = '<tr><td colspan="4" class="small">No transactions yet.</td></tr>'; return; }
+  txTableBody.innerHTML = txs.map(t=>`<tr><td>${t.date}</td><td>${t.type}</td><td>${t.type==='credit'?'+ ':'- '}₹ ${fmt(t.amount)}</td><td>${escapeHtml(t.desc)}</td></tr>`).join('');
+}
+
+/* Owner modal open */
+ownerTopBtn.addEventListener('click', ()=>{ document.getElementById('ownerModal').style.display='flex'; });
+
+closeOwner.addEventListener('click', ()=>{ document.getElementById('ownerModal').style.display='none'; ownerPanel.style.display='none'; ownerLoginArea.style.display='block'; ownerMsg.textContent=''; ownerPass.value=''; ownerActionMsg.textContent=''; });
+
+/* Owner login */
+ownerLoginBtn.addEventListener('click', ()=>{
+  const p = ownerPass.value;
+  if(p === 'admin123'){
+    ownerMsg.textContent=''; ownerLoginArea.style.display='none'; ownerPanel.style.display='block'; renderOwnerData();
+  } else { ownerMsg.textContent='Wrong password.'; }
+});
+
+/* Owner: set task link (24h) */
+setTaskLinkBtn.addEventListener('click', ()=>{
+  const l = ownerTaskLink.value.trim();
+  if(!l){ ownerActionMsg.textContent='Enter link'; return; }
+  const obj = { link: l, expiry: Date.now() + 24*60*60*1000, setAt: now() };
+  localStorage.setItem(LS.taskLink, JSON.stringify(obj));
+  ownerActionMsg.textContent = 'Task link set for 24h';
+  const tasksArr = [{ id: uid(), title: 'Daily Link Task', link: l, reward:0.5, created: now() }];
+  save(LS.tasks, tasksArr);
+  renderTasks(); ownerTaskLink.value=''; setTimeout(()=>ownerActionMsg.textContent='',2500);
+});
+
+/* Owner: remove task link */
+removeTaskLinkBtn.addEventListener('click', ()=>{
+  localStorage.removeItem(LS.taskLink);
+  save(LS.tasks, []);
+  ownerActionMsg.textContent = 'Task link removed';
+  renderTasks();
+  setTimeout(()=>ownerActionMsg.textContent='',2000);
+});
+
+/* Owner data render */
+function renderOwnerData(){
+  const deps = load(LS.deposits);
+  ownerDeposits.innerHTML = deps.length ? deps.map(d=>`<div style="border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:6px;margin-bottom:8px">
+    <div><strong>${escapeHtml(getUserName(d.userId)||'Unknown')}</strong> — ₹ ${fmt(d.amount)} — ${d.date} — <strong>${d.status}</strong></div>
+    <div class="small">Acc: ${escapeHtml(d.accountName)} | TX: ${escapeHtml(d.txid)}</div>
+    <div style="margin-top:6px">${d.img? '<img src="'+d.img+'" class="preview-img">':''}</div>
+    <div style="margin-top:8px"><button data-id="${d.id}" class="approveDep primary">Approve</button> <button data-id="${d.id}" class="rejectDep ghost">Reject</button></div>
+  </div>`).join('') : '<div class="small">No deposits</div>';
+
+  const wds = load(LS.withdraws);
+  ownerWithdraws.innerHTML = wds.length ? wds.map(w=>`<div style="border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:6px;margin-bottom:8px">
+    <div><strong>${escapeHtml(getUserName(w.userId)||'Unknown')}</strong> — ₹ ${fmt(w.amount)} — ${w.date} — <strong>${w.status}</strong></div>
+    <div class="small">Platform: ${escapeHtml(w.platform)} | Acc: ${escapeHtml(w.account_holder)} / ${escapeHtml(w.account_number)}</div>
+    <div style="margin-top:6px"><button data-id="${w.id}" class="approveWd primary">Approve</button> <button data-id="${w.id}" class="rejectWd ghost">Reject</button></div>
+  </div>`).join('') : '<div class="small">No withdraws</div>';
+}
+
+/* approve/reject handlers */
+document.addEventListener('click', function(e){
+  if(e.target.classList.contains('approveDep')) approveDeposit(e.target.dataset.id);
+  if(e.target.classList.contains('rejectDep')) rejectDeposit(e.target.dataset.id);
+  if(e.target.classList.contains('approveWd')) approveWithdraw(e.target.dataset.id);
+  if(e.target.classList.contains('rejectWd')) rejectWithdraw(e.target.dataset.id);
+});
+
+/* Approve deposit -> credit wallet + set user.approved = true */
+function approveDeposit(id){
+  const deps = load(LS.deposits); const i = deps.findIndex(x=>x.id===id); if(i<0) return;
+  if(deps[i].status !== 'pending') return alert('Already processed');
+  deps[i].status = 'approved'; deps[i].approvedAt = now(); save(LS.deposits, deps);
+
+  const users = load(LS.users); const uidx = users.findIndex(x=>x.id===deps[i].userId);
+  if(uidx>=0){
+    users[uidx].wallet = parseFloat((users[uidx].wallet||0)) + parseFloat(deps[i].amount);
+    users[uidx].approved = true; // unlock tasks permanently (unless you want to reset)
+    save(LS.users, users);
+    addTx(users[uidx].id, deps[i].amount, 'credit', `Deposit approved (TX:${deps[i].txid})`);
+  }
+  renderOwnerData(); updateUI(); alert('Deposit approved, wallet credited and tasks unlocked for user.');
+}
+
+/* Reject deposit */
+function rejectDeposit(id){
+  const deps = load(LS.deposits); const i = deps.findIndex(x=>x.id===id); if(i<0) return;
+  deps[i].status = 'rejected'; deps[i].rejectedAt = now(); save(LS.deposits, deps);
+  renderOwnerData(); updateUI(); alert('Deposit rejected.');
+}
+
+/* Approve withdraw -> debit wallet */
+function approveWithdraw(id){
+  const wds = load(LS.withdraws); const i = wds.findIndex(x=>x.id===id); if(i<0) return;
+  if(wds[i].status !== 'pending') return alert('Already processed');
+  const users = load(LS.users); const uidx = users.findIndex(x=>x.id===wds[i].userId);
+  if(uidx<0) return alert('User not found');
+  if(parseFloat(users[uidx].wallet || 0) < parseFloat(wds[i].amount)) return alert('Insufficient user balance');
+  users[uidx].wallet = parseFloat(users[uidx].wallet) - parseFloat(wds[i].amount); save(LS.users, users);
+  addTx(users[uidx].id, wds[i].amount, 'debit', 'Withdrawal approved (#'+wds[i].id+')');
+  wds[i].status = 'approved'; wds[i].processedAt = now(); save(LS.withdraws, wds);
+  renderOwnerData(); updateUI(); alert('Withdraw approved & wallet debited. Please pay user externally.');
+}
+
+/* Reject withdraw */
+function rejectWithdraw(id){
+  const wds = load(LS.withdraws); const i = wds.findIndex(x=>x.id===id); if(i<0) return;
+  wds[i].status = 'rejected'; wds[i].rejectedAt = now(); save(LS.withdraws, wds);
+  renderOwnerData(); updateUI(); alert('Withdraw rejected.');
+}
+
+/* Helpers */
+function getUserName(id){ const users = load(LS.users); const u = users.find(x=>x.id===id); return u?u.name:null; }
+
+/* UI updates */
+function updateUI(){
+  const s = getSession();
+  if(!s){
+    userInfo.innerHTML = 'Not logged in'; btnLogout.style.display='none';
+    document.querySelectorAll('[data-panel]').forEach(p=>p.style.display = (p.dataset.panel==='deposit' ? 'block' : 'none'));
+    walletBalance.textContent = fmt(0); txTableBody.innerHTML = '<tr><td colspan="4" class="small">Login to see transactions</td></tr>';
+    renderTasks();
+    return;
+  }
+  const users = load(LS.users); const u = users.find(x=>x.id===s.userId);
+  userInfo.innerHTML = `<strong>${escapeHtml(u.name)}</strong><br><span class="small">${escapeHtml(u.email)}</span>${u.approved?'<div class="small" style="color:var(--success)">Approved for tasks</div>':'<div class="small" style="color:var(--muted)">Deposit pending / not approved</div>'}`;
+  btnLogout.style.display='inline-block';
+  walletBalance.textContent = fmt(u.wallet||0);
+  renderTxs(u.id); renderMyRequests(); renderTasks();
+}
+
+/* render txs */
+function renderTxs(userId){
+  const txs = load(LS.txs).filter(t=>t.userId===userId).slice(0,50);
+  if(!txs.length){ txTableBody.innerHTML = '<tr><td colspan="4" class="small">No transactions yet.</td></tr>'; return; }
+  txTableBody.innerHTML = txs.map(t=>`<tr><td>${t.date}</td><td>${t.type}</td><td>${t.type==='credit'?'+ ':'- '}₹ ${fmt(t.amount)}</td><td>${escapeHtml(t.desc)}</td></tr>`).join('');
+}
+
+/* seed sample tasks */
+seedTasksBtn.addEventListener('click', ()=>{ const t = load(LS.tasks); if(t.length) return alert('Tasks exist'); const linkObj = JSON.parse(localStorage.getItem(LS.taskLink)||'null'); const link = linkObj?linkObj.link:''; const arr = [{ id: uid(), title:'Daily Link Task', link, reward:0.5, created: now() }]; save(LS.tasks, arr); renderTasks(); alert('Sample task created'); });
+
+/* clear data */
+clearData.addEventListener('click', ()=>{ if(!confirm('Clear all demo local data?')) return; Object.values(LS).forEach(k=>localStorage.removeItem(k)); location.reload(); });
+
+/* initial */
+(function init(){
+  const tl = JSON.parse(localStorage.getItem(LS.taskLink) || 'null');
+  if(tl && Date.now() > tl.expiry) localStorage.removeItem(LS.taskLink);
+  updateUI();
+})();
+
+</script>
+</body>
+</html>
